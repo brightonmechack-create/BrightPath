@@ -1,0 +1,424 @@
+// BrightPath : logique de l'application. Pour ajouter des offres, modifie offers.js seulement.
+(function () {
+  "use strict";
+
+  var PAGE = 15; // nombre d'offres affichées avant « Voir plus »
+  var TYPES = [
+    ["tous", "Tout"], ["bourse", "Bourses"], ["emploi", "Emplois"],
+    ["stage", "Stages"], ["benevolat", "Bénévolat"], ["auto", "À vérifier"]
+  ];
+  var LABEL = { stage: "Stage", emploi: "Emploi", bourse: "Bourse", benevolat: "Bénévolat" };
+  var state = { tab: "offres", type: "tous", q: "", onlyOpen: true, shown: PAGE, country: "" };
+  var view = document.getElementById("view");
+  var AUTO = []; // offres trouvées par le robot, à vérifier (new-offers.json)
+  var COUNTRIES = ["Burundi", "Rwanda", "RD Congo", "Kenya", "Tanzanie", "Ouganda", "Nigeria", "Ghana",
+    "Cameroun", "Sénégal", "Côte d'Ivoire", "Éthiopie", "Maroc", "France"];
+  var INTERESTS = [["bourse", "Bourses"], ["emploi", "Emplois"], ["stage", "Stages"], ["benevolat", "Bénévolat"]];
+  var SLIDES = [
+    ["Bienvenue", "Trouve ta prochaine opportunité", "Stages, emplois, bourses et bénévolat, au Burundi et dans le monde, réunis au même endroit."],
+    ["Offres claires", "Un résumé en français et le lien officiel", "Chaque offre a sa date limite et le lien pour postuler. Méfie-toi de toute offre qui demande de l'argent pour candidater."],
+    ["Besoin d'aide ?", "Un CV et une lettre qui font la différence", "Demande ton CV, ta lettre de motivation ou un coaching directement par e-mail."]
+  ];
+  var introStep = 0;
+  // Adresse e-mail pour les demandes de services (peut aussi être mise dans CONFIG.email, dans offers.js)
+  var CONTACT_EMAIL = "brightpartener@gmail.com";
+
+  function slug(s) {
+    return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70);
+  }
+  OFFERS.forEach(function (o) { o.id = slug(o.title + " " + o.org); });
+
+  /* ----- thème ----- */
+  function currentTheme() {
+    var t = null;
+    try { t = localStorage.getItem("bp_theme"); } catch (e) {}
+    return t === "light" ? "light" : "dark";
+  }
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("bp_theme", t); } catch (e) {}
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "light" ? "#F1F1EE" : "#0F0F0F");
+  }
+
+  /* ----- profil (pays et centres d'intérêt) ----- */
+  var profile = readProfile();
+  function readProfile() {
+    try {
+      var p = JSON.parse(localStorage.getItem("bp_profile") || "{}");
+      return { country: typeof p.country === "string" ? p.country : "", types: Array.isArray(p.types) ? p.types : [] };
+    } catch (e) { return { country: "", types: [] }; }
+  }
+  function writeProfile() {
+    try { localStorage.setItem("bp_profile", JSON.stringify(profile)); } catch (e) {}
+  }
+  // Offre réservée aux habitants d'un autre pays que celui du profil
+  function restrictedElsewhere(o) {
+    if (!profile.country || !/Réservé aux/.test(o.summary)) return false;
+    return (o.place || "").indexOf(profile.country) < 0;
+  }
+
+  /* ----- favoris ----- */
+  var favs = readFavs();
+  function readFavs() {
+    try { return JSON.parse(localStorage.getItem("bp_favs") || "[]"); } catch (e) { return []; }
+  }
+  function writeFavs() {
+    try { localStorage.setItem("bp_favs", JSON.stringify(favs)); } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ----- dates ----- */
+  function daysLeft(o) {
+    if (!o.deadline) return null;
+    var p = o.deadline.split("-");
+    var end = new Date(+p[0], +p[1] - 1, +p[2]);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((end - today) / 86400000);
+  }
+  function fmtDate(iso) {
+    var m = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+    var p = iso.split("-");
+    return parseInt(p[2], 10) + " " + m[parseInt(p[1], 10) - 1] + " " + p[0];
+  }
+  function isOpen(o) { var d = daysLeft(o); return d === null || d >= 0; }
+
+  function badge(o) {
+    var d = daysLeft(o);
+    if (d === null) return '<span class="pill">Ouvert en continu</span>';
+    if (d < 0) return '<span class="pill off">Expirée</span>';
+    if (d === 0) return '<span class="pill late">Dernier jour</span>';
+    if (d <= 7) return '<span class="pill late">' + d + (d > 1 ? " jours restants" : " jour restant") + "</span>";
+    return '<span class="pill">Avant le ' + fmtDate(o.deadline) + "</span>";
+  }
+
+  function shareUrl(o) {
+    var t = "BrightPath : " + o.title + " (" + o.org + ")" +
+      (o.deadline ? " - avant le " + fmtDate(o.deadline) : "") + "\n" + o.link;
+    return "https://wa.me/?text=" + encodeURIComponent(t);
+  }
+
+  function card(o) {
+    var on = favs.indexOf(o.id) > -1;
+    return '<article class="card' + (isOpen(o) ? "" : " expired") + '">' +
+      '<div class="meta"><span class="type">' + esc(LABEL[o.type] || o.type) + "</span>" + badge(o) +
+      (restrictedElsewhere(o) ? '<span class="pill warn">Peut-être non éligible</span>' : "") + "</div>" +
+      "<h2>" + esc(o.title) + "</h2>" +
+      '<p class="org">' + esc(o.org) + " · " + esc(o.place) + "</p>" +
+      '<p class="sum">' + esc(o.summary) + "</p>" +
+      '<p class="src">Source : ' + esc(o.source) + " · vérifié le " + esc(CONFIG.verifiedOn) +
+      ". Confirme les critères sur le site officiel avant de postuler.</p>" +
+      '<div class="actions">' +
+      '<a class="btn main" href="' + esc(o.link) + '" target="_blank" rel="noopener">Postuler</a>' +
+      '<button class="btn icon fav' + (on ? " on" : "") + '" data-fav="' + esc(o.id) + '" aria-pressed="' + on + '" aria-label="Favori">' + (on ? "★" : "☆") + "</button>" +
+      '<a class="btn icon" href="' + shareUrl(o) + '" target="_blank" rel="noopener" aria-label="Partager sur WhatsApp">↗</a>' +
+      "</div></article>";
+  }
+
+  /* ----- tri et filtres ----- */
+  // 0 = à montrer d'abord ; plus le nombre est grand, plus l'offre passe après
+  function rank(o) {
+    var r = 0;
+    if (restrictedElsewhere(o)) r += 2;
+    if (profile.types.length && profile.types.indexOf(o.type) < 0) r += 1;
+    return r;
+  }
+  function sorted(list) {
+    return list.slice().sort(function (a, b) {
+      var oa = isOpen(a), ob = isOpen(b);
+      if (oa !== ob) return oa ? -1 : 1;
+      var ra = rank(a), rb = rank(b);
+      if (ra !== rb) return ra - rb;
+      var da = daysLeft(a), db = daysLeft(b);
+      if (da === null && db === null) return 0;
+      if (da === null) return 1;
+      if (db === null) return -1;
+      return da - db;
+    });
+  }
+  function matches(o, withType) {
+    if (withType && state.type !== "tous" && o.type !== state.type) return false;
+    if (state.onlyOpen && !isOpen(o)) return false;
+    var q = state.q.trim().toLowerCase();
+    if (!q) return true;
+    return (o.title + " " + o.org + " " + o.place + " " + o.summary).toLowerCase().indexOf(q) > -1;
+  }
+  function autoMatches(o) {
+    if (state.country && (o.country || "") !== state.country) return false;
+    var q = state.q.trim().toLowerCase();
+    return !q || (o.title + " " + (o.org || "") + " " + (o.country || "")).toLowerCase().indexOf(q) > -1;
+  }
+  function autoCard(o) {
+    var label = LABEL[o.type] || "Opportunité";
+    var dl = o.deadline ? badge(o) : "";
+    var who = o.org ? esc(o.org) + " · " : "";
+    var where = o.country ? esc(o.country) : "Pays à vérifier";
+    return '<article class="card">' +
+      '<div class="meta"><span class="type">' + esc(label) + '</span><span class="pill late">Non vérifié</span>' + dl + "</div>" +
+      "<h2>" + esc(o.title) + "</h2>" +
+      '<p class="org">' + who + where + "</p>" +
+      '<p class="sum">Annonce publiée le ' + esc(fmtDate(o.published)) + ". Trouvée automatiquement : lis la page pour la date limite, les conditions et les pays admis.</p>" +
+      '<p class="src">Source : ' + esc(o.source || "") + "</p>" +
+      '<div class="actions"><a class="btn main" href="' + esc(o.link) + '" target="_blank" rel="noopener">Voir l\'annonce</a></div></article>';
+  }
+  function loadAuto() {
+    if (!window.fetch) return;
+    fetch("new-offers.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !Array.isArray(d.items)) return;
+        var known = OFFERS.map(function (o) { return o.link; });
+        var HOSTS = ["www.burundijobs.bi", "www.opportunitiesforafricans.com", "www.cameroondesks.com"];
+        AUTO = d.items.filter(function (i) {
+          if (!i || !i.title || !i.published || !i.link) return false;
+          var host = "";
+          try { host = new URL(i.link).hostname; } catch (e) { return false; }
+          if (i.link.indexOf("https://") !== 0 || HOSTS.indexOf(host) < 0) return false;
+          if (known.indexOf(i.link) > -1) return false;
+          return !i.deadline || isOpen(i);
+        });
+        if (state.tab === "offres") renderOffers();
+      })
+      .catch(function () {});
+  }
+  function countOf(type) {
+    if (type === "auto") return AUTO.filter(autoMatches).length;
+    return OFFERS.filter(function (o) {
+      return (type === "tous" || o.type === type) && matches(o, false);
+    }).length;
+  }
+
+  /* ----- écrans ----- */
+  function renderOffers() {
+    var chips = TYPES.filter(function (t) { return t[0] !== "auto" || AUTO.length > 0; }).map(function (t) {
+      return '<button class="chip' + (state.type === t[0] ? " on" : "") + '" data-type="' + t[0] + '">' +
+        t[1] + "<small>" + countOf(t[0]) + "</small></button>";
+    }).join("");
+    var nOpen = OFFERS.filter(isOpen).length;
+    var hello = '<section class="hello"><b>Bonjour</b><span>' + nOpen + " offre" + (nOpen > 1 ? "s" : "") +
+      " ouverte" + (nOpen > 1 ? "s" : "") + " aujourd'hui" + (profile.country ? " · Profil : " + esc(profile.country) : "") + "</span></section>";
+    view.innerHTML = hello +
+      '<input id="q" class="search" type="search" placeholder="Chercher : ONU, master, France..." value="' + esc(state.q) + '" aria-label="Chercher une offre">' +
+      '<div class="chips">' + chips + "</div>" +
+      '<div class="row"><span id="count"></span>' +
+      '<label class="switch"><input id="open" type="checkbox"' + (state.onlyOpen ? " checked" : "") + "> Seulement les ouvertes</label></div>" +
+      '<div id="results"></div>';
+    renderResults();
+  }
+
+  function renderResults() {
+    if (state.type === "auto") {
+      var al = AUTO.filter(autoMatches);
+      var countries = [];
+      AUTO.forEach(function (o) { if (o.country && countries.indexOf(o.country) < 0) countries.push(o.country); });
+      countries.sort();
+      var sel = '<select id="country" class="search" aria-label="Pays">' +
+        '<option value="">Tous les pays</option>' +
+        countries.map(function (c) { return '<option value="' + esc(c) + '"' + (state.country === c ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + "</select>";
+      document.getElementById("count").textContent = al.length + " annonce" + (al.length > 1 ? "s" : "") + " à vérifier";
+      document.getElementById("results").innerHTML = al.length
+        ? sel + '<p class="note">Ces annonces sont trouvées par un robot. Je ne les ai pas vérifiées : lis la page avant de postuler.</p><div class="list">' + al.slice(0, state.shown).map(autoCard).join("") + "</div>" +
+          (al.length > state.shown ? '<button class="btn more" data-more="1">Voir plus (' + (al.length - state.shown) + " autres)</button>" : "")
+        : sel + '<p class="empty">Aucune annonce à vérifier pour le moment.</p>';
+      return;
+    }
+    var list = sorted(OFFERS.filter(function (o) { return matches(o, true); }));
+    var shown = list.slice(0, state.shown);
+    document.getElementById("count").textContent = list.length + " offre" + (list.length > 1 ? "s" : "");
+    var html = list.length
+      ? '<div class="list">' + shown.map(card).join("") + "</div>"
+      : '<p class="empty">Aucune offre ne correspond. Essaie un autre mot ou un autre type.</p>';
+    if (list.length > shown.length) {
+      html += '<button class="btn more" data-more="1">Voir plus (' + (list.length - shown.length) + " autres)</button>";
+    }
+    document.getElementById("results").innerHTML = html;
+  }
+
+  function renderFavs() {
+    var list = sorted(OFFERS.filter(function (o) { return favs.indexOf(o.id) > -1; }));
+    view.innerHTML = list.length
+      ? '<div class="list">' + list.map(card).join("") + "</div>"
+      : '<p class="empty">Pas encore de favori.<br>Touche ☆ sur une offre pour la garder ici.</p>';
+  }
+
+  function renderServices() {
+    var wa = CONFIG.whatsapp;
+    var mail = (typeof CONFIG.email === "string" && CONFIG.email) ? CONFIG.email : CONTACT_EMAIL;
+    function ask(txt, title) {
+      var out = "";
+      if (wa) {
+        out += '<a class="btn main" href="https://wa.me/' + esc(wa) + "?text=" + encodeURIComponent(txt) + '" target="_blank" rel="noopener">Demander sur WhatsApp</a>';
+      }
+      if (mail) {
+        var body = txt + "\n\nMon nom :\nL'offre visée (lien) :\nMon pays :\n\nMerci.";
+        out += '<a class="btn' + (wa ? "" : " main") + '" href="mailto:' + esc(mail) + "?subject=" +
+          encodeURIComponent("BrightPath : " + title) + "&body=" + encodeURIComponent(body) + '">Demander par e-mail</a>';
+      }
+      return out || '<a class="btn main" aria-disabled="true">Bientôt disponible</a>';
+    }
+    var items = [
+      ["CV", "Un CV clair, adapté à l'offre visée, en français ou en anglais.", "Bonjour, je voudrais un CV."],
+      ["Lettre de motivation", "Une lettre personnalisée pour un stage, un emploi ou une bourse.", "Bonjour, je voudrais une lettre de motivation."],
+      ["Coaching candidature", "Préparer un entretien ou un dossier de bourse avec toi.", "Bonjour, je voudrais un coaching pour ma candidature."]
+    ];
+    view.innerHTML =
+      '<h3 class="sec">Services pour candidater</h3>' +
+      '<div class="list">' + items.map(function (s) {
+        return '<article class="card"><h2>' + s[0] + '</h2><p class="sum">' + s[1] + '</p><div class="actions">' + ask(s[2], s[0]) + "</div></article>";
+      }).join("") + "</div>" +
+      '<p class="note">Écris-nous : nous te répondons avec le prix et la façon de payer. Rien n\'est à payer pour postuler aux offres.</p>';
+  }
+
+  function renderSettings() {
+    var t = currentTheme();
+    function opt(v, icon, name, desc) {
+      return '<label class="opt' + (t === v ? " on" : "") + '">' +
+        '<span class="swatch ' + v + '">' + icon + "</span>" +
+        '<span style="flex:1"><b>' + name + "</b><small>" + desc + "</small></span>" +
+        '<input type="radio" name="theme" value="' + v + '"' + (t === v ? " checked" : "") + "></label>";
+    }
+    var countryOpts = '<option value="">Autre pays / je ne précise pas</option>' + COUNTRIES.map(function (c) {
+      return '<option value="' + esc(c) + '"' + (profile.country === c ? " selected" : "") + ">" + esc(c) + "</option>";
+    }).join("");
+    view.innerHTML =
+      '<h3 class="sec">Mon profil</h3>' +
+      '<select id="pcountry" class="search" aria-label="Mon pays">' + countryOpts + "</select>" +
+      '<p class="field-label">Ce qui m\'intéresse</p>' + interestChips() +
+      '<p class="note">Nous mettons en premier ce qui te correspond. Rien n\'est envoyé : ton profil reste sur ce téléphone.</p>' +
+      '<button class="btn more" data-act="replay">Revoir la présentation</button>' +
+      '<h3 class="sec">Apparence</h3><div class="opts">' +
+      opt("dark", "☾", "Mode sombre", "Fond noir, repose les yeux le soir.") +
+      opt("light", "☀", "Mode éclairage", "Fond clair, pratique en plein jour.") +
+      '</div><p class="note">Ton choix est gardé sur ce téléphone.</p>';
+  }
+
+  /* ----- présentation (première ouverture) ----- */
+  function interestChips() {
+    return '<div class="chips wrap">' + INTERESTS.map(function (t) {
+      var on = profile.types.indexOf(t[0]) > -1;
+      return '<button class="chip' + (on ? " on" : "") + '" data-int="' + t[0] + '" aria-pressed="' + on + '">' + t[1] + "</button>";
+    }).join("") + "</div>";
+  }
+  function renderIntro() {
+    var el = document.getElementById("intro");
+    var n = SLIDES.length;
+    var top = '<div class="intro-top"><button class="link" data-act="skip">Passer</button></div>';
+    if (introStep < n) {
+      var s = SLIDES[introStep];
+      var dots = SLIDES.map(function (x, i) { return '<span class="dot' + (i === introStep ? " on" : "") + '"></span>'; }).join("");
+      el.innerHTML = top +
+        '<div class="intro-mid"><img class="intro-logo" src="wolf.svg" alt="" width="96" height="96">' +
+        '<p class="kicker">' + s[0] + "</p><h2>" + s[1] + '</h2><p class="lead">' + s[2] + "</p></div>" +
+        '<div class="intro-bot"><div class="dots">' + dots + '</div><div class="actions">' +
+        (introStep > 0 ? '<button class="btn" data-act="prev">Retour</button>' : "") +
+        '<button class="btn main" data-act="next">' + (introStep === n - 1 ? "Continuer" : "Suivant") + "</button></div></div>";
+    } else {
+      var opts = '<option value="">Autre pays / je ne précise pas</option>' + COUNTRIES.map(function (c) {
+        return '<option value="' + esc(c) + '"' + (profile.country === c ? " selected" : "") + ">" + esc(c) + "</option>";
+      }).join("");
+      el.innerHTML = top +
+        '<div class="intro-mid"><p class="kicker">Ton profil</p><h2>Dis-nous ce que tu cherches</h2>' +
+        '<p class="lead">Nous mettons en premier ce qui te correspond. Tu pourras changer ça dans Réglages.</p>' +
+        '<p class="field-label">Ton pays</p><select id="pcountry" class="search" aria-label="Ton pays">' + opts + "</select>" +
+        '<p class="field-label">Ce qui t\'intéresse (plusieurs choix possibles)</p>' + interestChips() + "</div>" +
+        '<div class="intro-bot"><div class="actions"><button class="btn" data-act="prev">Retour</button>' +
+        '<button class="btn main" data-act="finish">Commencer</button></div></div>';
+    }
+    window.scrollTo(0, 0);
+  }
+  function finishIntro() {
+    try { localStorage.setItem("bp_done", "1"); } catch (e) {}
+    document.documentElement.classList.remove("intro");
+    state.tab = "offres"; state.shown = PAGE;
+    render();
+    window.scrollTo(0, 0);
+  }
+  function introAct(a) {
+    if (a === "next") { introStep++; renderIntro(); }
+    else if (a === "prev") { if (introStep > 0) introStep--; renderIntro(); }
+    else if (a === "skip" || a === "finish") finishIntro();
+    else if (a === "replay") { introStep = 0; document.documentElement.classList.add("intro"); renderIntro(); }
+  }
+
+  function render() {
+    if (state.tab === "offres") renderOffers();
+    else if (state.tab === "favoris") renderFavs();
+    else if (state.tab === "reglages") renderSettings();
+    else renderServices();
+    var fc = document.getElementById("favCount");
+    fc.textContent = favs.length;
+    fc.hidden = favs.length === 0;
+    document.querySelectorAll(".tabs button").forEach(function (b) {
+      b.classList.toggle("on", b.dataset.tab === state.tab);
+    });
+  }
+
+  /* ----- événements ----- */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-act],[data-int],[data-tab],[data-type],[data-fav],[data-more]");
+    if (!t) return;
+    if (t.dataset.act) { introAct(t.dataset.act); return; }
+    if (t.dataset.int) {
+      var k = profile.types.indexOf(t.dataset.int);
+      if (k > -1) profile.types.splice(k, 1); else profile.types.push(t.dataset.int);
+      writeProfile();
+      t.classList.toggle("on");
+      t.setAttribute("aria-pressed", String(k === -1));
+      return;
+    }
+    if (t.dataset.more) { state.shown += PAGE; renderResults(); return; }
+    if (t.dataset.tab) { state.tab = t.dataset.tab; window.scrollTo(0, 0); }
+    if (t.dataset.type) { state.type = t.dataset.type; state.shown = PAGE; }
+    if (t.dataset.fav) {
+      var i = favs.indexOf(t.dataset.fav);
+      if (i > -1) favs.splice(i, 1); else favs.push(t.dataset.fav);
+      writeFavs();
+      if (state.tab === "offres") {
+        t.classList.toggle("on");
+        t.textContent = i > -1 ? "☆" : "★";
+        t.setAttribute("aria-pressed", String(i === -1));
+        var fc = document.getElementById("favCount");
+        fc.textContent = favs.length; fc.hidden = favs.length === 0;
+        return;
+      }
+    }
+    render();
+  });
+
+  document.addEventListener("input", function (e) {
+    if (e.target.id === "q") { state.q = e.target.value; state.shown = PAGE; renderResults(); }
+  });
+  document.addEventListener("change", function (e) {
+    if (e.target.name === "theme") { applyTheme(e.target.value); renderSettings(); return; }
+    if (e.target.id === "pcountry") { profile.country = e.target.value; writeProfile(); return; }
+    if (e.target.id === "country") { state.country = e.target.value; state.shown = PAGE; renderResults(); return; }
+    if (e.target.id === "open") { state.onlyOpen = e.target.checked; state.shown = PAGE; renderOffers(); }
+  });
+
+  renderIntro();
+  render();
+  loadAuto();
+
+  // Balayer l'écran de présentation vers la gauche ou la droite
+  var touchX = null;
+  document.getElementById("intro").addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+  document.getElementById("intro").addEventListener("touchend", function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX; touchX = null;
+    if (Math.abs(dx) < 60 || introStep >= SLIDES.length) return;
+    if (dx < 0) introAct("next"); else if (introStep > 0) introAct("prev");
+  }, { passive: true });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+})();

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1A1A1A"/>
+  <g transform="translate(256 256) scale(1.18) translate(-256 -199)">
+    <polygon points="256,126 296,118 326,134 388,166 420,206 390,214 412,254 374,260 386,300 344,288 312,320 284,338 256,350" fill="#F2F2F2"/>
+    <polygon points="256,350 228,338 200,320 168,288 126,300 138,260 100,254 122,214 92,206 124,166 186,134 216,118 256,126" fill="#F2F2F2"/>
+    <polygon points="296,128 360,48 396,168 352,158" fill="#F2F2F2"/>
+    <polygon points="160,158 116,168 152,48 216,128" fill="#F2F2F2"/>
+    <polygon points="326,128 358,84 374,148" fill="#1A1A1A"/>
+    <polygon points="138,148 154,84 186,128" fill="#1A1A1A"/>
+    <polygon points="282,210 348,186 324,220" fill="#1A1A1A"/>
+    <polygon points="188,220 164,186 230,210" fill="#1A1A1A"/>
+    <polygon points="256,296 284,296 268,322 256,330" fill="#1A1A1A"/>
+    <polygon points="256,330 244,322 228,296 256,296" fill="#1A1A1A"/>
+    <polyline points="256,140 270,180" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <polyline points="256,140 242,180" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <polyline points="284,138 296,168" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <polyline points="228,138 216,168" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <polyline points="292,226 278,290" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <polyline points="220,226 234,290" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <polyline points="390,216 344,230" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/>
+    <polyline points="122,216 168,230" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/>
+    <polyline points="374,260 332,264" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/>
+    <polyline points="138,260 180,264" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/>
+    <polyline points="256,330 256,350" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  </g>
+</svg>
