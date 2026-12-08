@@ -24,7 +24,7 @@
   var CONTACT_EMAIL = "brightpartener@gmail.com";
 
   function slug(s) {
-    return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70);
   }
   OFFERS.forEach(function (o) { o.id = slug(o.title + " " + o.org); });
@@ -263,17 +263,32 @@
       }
       return out || '<a class="btn main" aria-disabled="true">Bientôt disponible</a>';
     }
+    // Prix : [en francs burundais, en dollars]
+    var isBI = profile.country === "Burundi";
+    var noCountry = !profile.country;
+    function price(fbu, usd) {
+      if (isBI) return fbu;
+      if (noCountry) return usd + " (Burundi : " + fbu + ")";
+      return usd;
+    }
     var items = [
-      ["CV", "Un CV clair, adapté à l'offre visée, en français ou en anglais.", "Bonjour, je voudrais un CV."],
-      ["Lettre de motivation", "Une lettre personnalisée pour un stage, un emploi ou une bourse.", "Bonjour, je voudrais une lettre de motivation."],
-      ["Coaching candidature", "Préparer un entretien ou un dossier de bourse avec toi.", "Bonjour, je voudrais un coaching pour ma candidature."]
+      ["CV", "Un CV clair, adapté à l'offre visée, en français ou en anglais.", "Bonjour, je voudrais un CV.", price("5 000 FBu", "8 $")],
+      ["Lettre de motivation", "Une lettre personnalisée pour un stage, un emploi ou une bourse.", "Bonjour, je voudrais une lettre de motivation.", price("3 000 FBu", "5 $")],
+      ["Pack CV + lettre", "Le CV et la lettre de motivation ensemble, au meilleur prix.", "Bonjour, je voudrais le pack CV + lettre de motivation.", price("7 000 FBu", "11 $")],
+      ["Coaching candidature", "Un retour écrit sur ta candidature et des conseils pour préparer l'entretien ou le dossier de bourse, par e-mail.", "Bonjour, je voudrais un coaching pour ma candidature.", price("10 000 FBu", "15 $")]
     ];
+    var pay = isBI ? "Paiement par Lumicash ou Ecocash."
+      : (noCountry ? "Paiement par Lumicash ou Ecocash au Burundi, par virement bancaire ailleurs."
+        : "Paiement par virement bancaire.");
     view.innerHTML =
       '<h3 class="sec">Services pour candidater</h3>' +
       '<div class="list">' + items.map(function (s) {
-        return '<article class="card"><h2>' + s[0] + '</h2><p class="sum">' + s[1] + '</p><div class="actions">' + ask(s[2], s[0]) + "</div></article>";
+        return '<article class="card"><h2>' + s[0] + '</h2><p class="sum">' + s[1] + '</p>' +
+          '<p class="org"><b>Prix : ' + s[3] + '</b></p>' +
+          '<div class="actions">' + ask(s[2] + " (prix : " + s[3] + ")", s[0]) + "</div></article>";
       }).join("") + "</div>" +
-      '<p class="note">Écris-nous : nous te répondons avec le prix et la façon de payer. Rien n\'est à payer pour postuler aux offres.</p>';
+      '<p class="note">' + pay + ' Tu paies avant la réception du document final. Écris-nous : nous te répondons avec les détails. Rien n\'est à payer pour postuler aux offres.</p>' +
+      '<p class="note">Les prix s\'adaptent à ton pays : change-le dans Réglages, Mon profil.</p>';
   }
 
   function renderSettings() {
@@ -362,8 +377,9 @@
 
   /* ----- événements ----- */
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-act],[data-int],[data-tab],[data-type],[data-fav],[data-more]");
+    var t = e.target.closest("[data-inst],[data-act],[data-int],[data-tab],[data-type],[data-fav],[data-more]");
     if (!t) return;
+    if (t.dataset.inst) { installAct(t.dataset.inst); return; }
     if (t.dataset.act) { introAct(t.dataset.act); return; }
     if (t.dataset.int) {
       var k = profile.types.indexOf(t.dataset.int);
@@ -401,6 +417,67 @@
     if (e.target.id === "country") { state.country = e.target.value; state.shown = PAGE; renderResults(); return; }
     if (e.target.id === "open") { state.onlyOpen = e.target.checked; state.shown = PAGE; renderOffers(); }
   });
+
+  /* ----- bannière « Installer l'application » (rapide, dès l'ouverture) ----- */
+  var installEvt = null;
+  var MOBILE = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
+  var IOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  }
+  function installSnoozed() {
+    try { return Date.now() - (+localStorage.getItem("bp_inst") || 0) < 3 * 86400000; } catch (e) { return false; }
+  }
+  function hideInstall() {
+    var b = document.getElementById("install");
+    if (b && b.parentNode) b.parentNode.removeChild(b);
+  }
+  function showInstall(mode) {
+    if (isStandalone() || installSnoozed()) return;
+    var old = document.getElementById("install");
+    if (old) { if (mode !== "native") return; hideInstall(); }
+    var msg = mode === "native" ? "Accès rapide, comme une vraie application."
+      : mode === "ios" ? "Touche Partager, puis « Sur l'écran d'accueil »."
+      : "Touche le menu ⋮ du navigateur, puis « Installer l'application ».";
+    var b = document.createElement("div");
+    b.id = "install";
+    b.innerHTML = '<img src="wolf.svg" alt="" width="36" height="36"><span><b>Installe BrightPath</b><small>' + msg + "</small></span>" +
+      (mode === "native" ? '<button class="btn main" data-inst="go">Installer</button>' : "") +
+      '<button class="btn icon" data-inst="no" aria-label="Fermer">✕</button>';
+    document.body.appendChild(b);
+  }
+  function installAct(a) {
+    if (a === "no") {
+      try { localStorage.setItem("bp_inst", String(Date.now())); } catch (e) {}
+      hideInstall();
+    } else if (a === "go" && installEvt) {
+      var ev = installEvt; installEvt = null;
+      hideInstall();
+      ev.prompt();
+      if (ev.userChoice) ev.userChoice.then(function () {}, function () {});
+    }
+  }
+  (function () {
+    var st = document.createElement("style");
+    st.textContent = "#install{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:6;" +
+      "display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);" +
+      "border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.4);max-width:576px;margin:0 auto}" +
+      "#install span{flex:1;min-width:0}#install b{display:block;font-size:.92rem}" +
+      "#install small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}" +
+      "#install .btn{flex:none;padding:10px 14px}#install .btn.icon{width:40px;padding:10px 0}" +
+      "html.intro #install{display:none}";
+    document.head.appendChild(st);
+  })();
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    installEvt = e;
+    showInstall("native");
+  });
+  window.addEventListener("appinstalled", function () { installEvt = null; hideInstall(); });
+  // Si le navigateur ne propose rien tout seul : on montre quand même comment faire (téléphones seulement)
+  setTimeout(function () {
+    if (!installEvt && MOBILE) showInstall(IOS ? "ios" : "manual");
+  }, 2500);
 
   renderIntro();
   render();
