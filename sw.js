@@ -1,6 +1,6 @@
 // BrightPath : fonctionne hors ligne une fois ouverte une première fois.
 // Quand tu modifies un fichier, change le numéro de version ci-dessous.
-const VERSION = "brightpath-v7";
+const VERSION = "brightpath-v9";
 const FILES = [
   "./", "./index.html", "./style.css", "./offers.js", "./app.js",
   "./manifest.json", "./wolf.svg", "./icon-192.png", "./icon-512.png"
