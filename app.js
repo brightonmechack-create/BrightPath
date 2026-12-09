@@ -303,6 +303,11 @@
       return '<option value="' + esc(c) + '"' + (profile.country === c ? " selected" : "") + ">" + esc(c) + "</option>";
     }).join("");
     view.innerHTML =
+      '<h3 class="sec">Application</h3>' +
+      (isStandalone()
+        ? '<p class="note">✓ BrightPath est installée sur ce téléphone.</p>'
+        : '<button class="btn main" data-inst="go" style="width:100%">Installer l\'application</button>' +
+          '<p class="note">Si rien ne s\'ouvre, touche le menu ⋮ de Chrome, puis « Installer l\'application ».</p>') +
       '<h3 class="sec">Mon profil</h3>' +
       '<select id="pcountry" class="search" aria-label="Mon pays">' + countryOpts + "</select>" +
       '<p class="field-label">Ce qui m\'intéresse</p>' + interestChips() +
@@ -455,6 +460,11 @@
       hideInstall();
       ev.prompt();
       if (ev.userChoice) ev.userChoice.then(function () {}, function () {});
+    } else if (a === "go") {
+      // Chrome ne propose pas l'installation automatique : on montre comment faire dans le menu
+      try { localStorage.removeItem("bp_inst"); } catch (e) {}
+      hideInstall();
+      showInstall(IOS ? "ios" : "manual");
     }
   }
   (function () {
@@ -465,8 +475,17 @@
       "#install span{flex:1;min-width:0}#install b{display:block;font-size:.92rem}" +
       "#install small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}" +
       "#install .btn{flex:none;padding:10px 14px}#install .btn.icon{width:40px;padding:10px 0}" +
-      "html.intro #install{display:none}";
+      "html.intro #install{display:none}" +
+      ".top{position:relative}#instBtn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:0;padding:8px 14px;font-size:.85rem;min-height:0}" +
+      "html.intro #instBtn{display:none}";
     document.head.appendChild(st);
+    if (!isStandalone()) {
+      var hb = document.createElement("button");
+      hb.id = "instBtn"; hb.className = "btn";
+      hb.setAttribute("data-inst", "go"); hb.textContent = "Installer";
+      var top = document.querySelector(".top");
+      if (top) top.appendChild(hb);
+    }
   })();
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
