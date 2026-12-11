@@ -202,8 +202,12 @@
         t[1] + "<small>" + countOf(t[0]) + "</small></button>";
     }).join("");
     var nOpen = OFFERS.filter(isOpen).length;
-    var hello = '<section class="hello"><b>Bonjour</b><span>' + nOpen + " offre" + (nOpen > 1 ? "s" : "") +
-      " ouverte" + (nOpen > 1 ? "s" : "") + " aujourd'hui" + (profile.country ? " · Profil : " + esc(profile.country) : "") + "</span></section>";
+    var hello = '<section class="hero"><span class="hero-pill">' + nOpen + " offre" + (nOpen > 1 ? "s" : "") +
+      " ouverte" + (nOpen > 1 ? "s" : "") + " aujourd'hui" + (profile.country ? " · " + esc(profile.country) : "") + "</span>" +
+      "<h2>Trouve ta prochaine <em>opportunité</em></h2>" +
+      "<p>Bourses, stages, emplois et bénévolat vérifiés, avec le lien officiel pour postuler.</p>" +
+      '<div class="hero-actions"><a class="btn main" href="#results">Voir les offres</a>' +
+      '<button class="btn" data-tab="services">Nos services</button></div></section>';
     view.innerHTML = hello +
       '<input id="q" class="search" type="search" placeholder="Chercher : ONU, master, France..." value="' + esc(state.q) + '" aria-label="Chercher une offre">' +
       '<div class="chips">' + chips + "</div>" +
@@ -477,7 +481,18 @@
       "#install .btn{flex:none;padding:10px 14px}#install .btn.icon{width:40px;padding:10px 0}" +
       "html.intro #install{display:none}" +
       ".top{position:relative}#instBtn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:0;padding:8px 14px;font-size:.85rem;min-height:0}" +
-      "html.intro #instBtn{display:none}";
+      "html.intro #instBtn{display:none}" +
+      ".hero{position:relative;overflow:hidden;margin-top:10px;padding:28px 20px 22px;border:1px solid var(--line);border-radius:22px;" +
+      "background:radial-gradient(120% 90% at 100% 105%,rgba(255,255,255,.13),transparent 62%),radial-gradient(70% 60% at 0% 0%,rgba(255,107,61,.10),transparent 70%),var(--card)}" +
+      ".hero:after{content:'';position:absolute;right:-70px;bottom:-110px;width:260px;height:260px;border-radius:50%;" +
+      "border:1px solid rgba(255,255,255,.10);box-shadow:0 0 0 26px rgba(255,255,255,.03),0 0 0 54px rgba(255,255,255,.02);pointer-events:none}" +
+      ":root[data-theme=light] .hero:after{border-color:rgba(0,0,0,.08);box-shadow:0 0 0 26px rgba(0,0,0,.03),0 0 0 54px rgba(0,0,0,.02)}" +
+      ".hero>*{position:relative;z-index:1}" +
+      ".hero-pill{display:inline-block;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--muted);font-size:.78rem}" +
+      ".hero h2{margin:16px 0 10px;font-size:clamp(1.9rem,8.5vw,2.6rem);line-height:1.08;font-weight:700;letter-spacing:-.02em}" +
+      ".hero h2 em{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;letter-spacing:0}" +
+      ".hero p{margin:0 0 20px;color:var(--muted);font-size:.95rem;max-width:30em}" +
+      ".hero-actions{display:flex;gap:10px;flex-wrap:wrap}.hero-actions .btn{flex:none;padding:12px 20px;text-decoration:none}";
     document.head.appendChild(st);
     if (!isStandalone()) {
       var hb = document.createElement("button");
