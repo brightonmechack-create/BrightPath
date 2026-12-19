@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-19 10:30 UTC",
+ "updated": "2026-12-19 16:42 UTC",
  "items": [
+  {
+   "title": "Demande de bourse d'études : comment constituer un dossier qui passe",
+   "org": "",
+   "link": "https://www.cameroondesks.com/2021/08/comment-obtenir-une-bourse-entierement-financee.html",
+   "published": "2026-12-19",
+   "type": "bourse",
+   "country": "Cameroun",
+   "deadline": null,
+   "source": "cameroondesks.com"
+  },
   {
    "title": "The Cassava Technologies/AISCA Africa AiPreneur Prize 2027 for African AI Entrepreneurs (US$330,000 cash prize)",
    "org": "",
@@ -190,26 +200,6 @@
    "country": null,
    "deadline": "2027-02-15",
    "source": "opportunitiesforafricans.com"
-  },
-  {
-   "title": "NHPC Cameroun : offres d'emploi et stages, comment postuler ?",
-   "org": "",
-   "link": "https://www.cameroondesks.com/2026/12/nhpc-cameroun-offres-demploi-et-stages.html",
-   "published": "2026-12-16",
-   "type": "stage",
-   "country": "Cameroun",
-   "deadline": null,
-   "source": "cameroondesks.com"
-  },
-  {
-   "title": "Appel à candidatures ONG GIZ Cameroun decembre 2026 : 40 profils",
-   "org": "",
-   "link": "https://www.cameroondesks.com/2026/12/recrutement-ong-giz-cameroun-decembre-job.html",
-   "published": "2026-12-16",
-   "type": "emploi",
-   "country": "Cameroun",
-   "deadline": "2027-01-14",
-   "source": "cameroondesks.com"
   },
   {
    "title": "The University of Global Health Equity (UGHE) Mastercard Foundation Scholars Program 2028 for African healthcare professionals (Fully Funded)",
