@@ -8,7 +8,7 @@
     ["stage", "Stages"], ["benevolat", "Bénévolat"], ["auto", "À vérifier"]
   ];
   var LABEL = { stage: "Stage", emploi: "Emploi", bourse: "Bourse", benevolat: "Bénévolat" };
-  var state = { tab: "offres", type: "tous", q: "", onlyOpen: true, shown: PAGE, country: "" };
+  var state = { tab: "accueil", mode: "offres", type: "tous", q: "", onlyOpen: true, shown: PAGE, country: "" };
   var view = document.getElementById("view");
   var AUTO = []; // offres trouvées par le robot, à vérifier (new-offers.json)
   var COUNTRIES = ["Burundi", "Rwanda", "RD Congo", "Kenya", "Tanzanie", "Ouganda", "Nigeria", "Ghana",
@@ -24,7 +24,7 @@
   var CONTACT_EMAIL = "brightpartener@gmail.com";
 
   function slug(s) {
-    return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70);
   }
   OFFERS.forEach(function (o) { o.id = slug(o.title + " " + o.org); });
@@ -196,18 +196,53 @@
   }
 
   /* ----- écrans ----- */
+  /* ----- écran d'accueil ----- */
+  var FOLLOWED = ["Nations Unies", "UNICEF", "PNUD", "PAM", "OMS", "OIT", "FAO", "UNESCO", "Banque mondiale",
+    "Union africaine", "Erasmus Mundus", "Fulbright", "Gates Cambridge", "Oxford"];
+  function renderHome() {
+    var open = OFFERS.filter(isOpen);
+    function n(t) { return open.filter(function (o) { return o.type === t; }).length; }
+    var sv = state.mode === "services";
+    var hero = '<section class="hero home">' +
+      '<div class="seg" role="group" aria-label="Je veux">' +
+      '<button class="' + (sv ? "" : "on") + '" data-mode="offres">Offres</button>' +
+      '<button class="' + (sv ? "on" : "") + '" data-mode="services">Services</button></div>' +
+      (sv
+        ? "<h2>Candidate avec un dossier <em>solide</em></h2><p>CV, lettre de motivation et coaching, écrits pour l'offre que tu vises.</p>"
+        : "<h2>Trouve ta prochaine <em>opportunité</em></h2><p>Bourses, stages, emplois et bénévolat vérifiés, avec le lien officiel pour postuler.</p>") +
+      '<button class="cta" data-tab="' + (sv ? "services" : "offres") + '">' +
+      (sv ? "Voir les services" : "Voir les " + open.length + " offres") + ' <span aria-hidden="true">→</span></button></section>';
+    var follow = '<p class="field-label">Nous suivons les offres de</p><div class="srcs">' +
+      FOLLOWED.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>";
+    function tile(label, count, type) {
+      return '<button class="stat" data-go="' + type + '"><b>' + count + "</b><small>" + label + "</small></button>";
+    }
+    var stats = '<h3 class="sec">Aujourd\'hui sur BrightPath</h3><div class="stats">' +
+      tile("Bourses", n("bourse"), "bourse") + tile("Stages", n("stage"), "stage") +
+      tile("Emplois", n("emploi"), "emploi") + tile("Bénévolat", n("benevolat"), "benevolat") + "</div>";
+    var soon = open.filter(function (o) { var d = daysLeft(o); return d !== null && d <= 30; })
+      .sort(function (a, b) { return daysLeft(a) - daysLeft(b); }).slice(0, 3);
+    var soonHtml = soon.length
+      ? '<h3 class="sec">À saisir bientôt</h3><div class="list">' + soon.map(function (o) {
+        return '<button class="soon" data-q="' + esc(o.title) + '"><span class="meta"><span class="type">' +
+          esc(LABEL[o.type] || o.type) + "</span>" + badge(o) + "</span><b>" + esc(o.title) + "</b><small>" +
+          esc(o.org) + "</small></button>";
+      }).join("") + "</div>" : "";
+    var help = '<article class="card help"><h2>Besoin d\'un CV ou d\'une lettre ?</h2>' +
+      '<p class="sum">Un dossier écrit pour l\'offre que tu vises, avec un retour personnel. Paiement par Lumicash ou Ecocash au Burundi.</p>' +
+      '<div class="actions"><button class="btn main" data-tab="services">Voir les services</button></div></article>';
+    view.innerHTML = hero + follow + stats + soonHtml + help +
+      '<p class="note">Méfie-toi de toute offre qui demande de l\'argent pour candidater. Confirme toujours les critères sur le site officiel.</p>';
+  }
+
   function renderOffers() {
     var chips = TYPES.filter(function (t) { return t[0] !== "auto" || AUTO.length > 0; }).map(function (t) {
       return '<button class="chip' + (state.type === t[0] ? " on" : "") + '" data-type="' + t[0] + '">' +
         t[1] + "<small>" + countOf(t[0]) + "</small></button>";
     }).join("");
     var nOpen = OFFERS.filter(isOpen).length;
-    var hello = '<section class="hero"><span class="hero-pill">' + nOpen + " offre" + (nOpen > 1 ? "s" : "") +
-      " ouverte" + (nOpen > 1 ? "s" : "") + " aujourd'hui" + (profile.country ? " · " + esc(profile.country) : "") + "</span>" +
-      "<h2>Trouve ta prochaine <em>opportunité</em></h2>" +
-      "<p>Bourses, stages, emplois et bénévolat vérifiés, avec le lien officiel pour postuler.</p>" +
-      '<div class="hero-actions"><a class="btn main" href="#results">Voir les offres</a>' +
-      '<button class="btn" data-tab="services">Nos services</button></div></section>';
+    var hello = '<div class="dash"><h2>Tableau de bord</h2><p>' + nOpen + " offre" + (nOpen > 1 ? "s" : "") +
+      " ouverte" + (nOpen > 1 ? "s" : "") + " aujourd'hui" + (profile.country ? " · " + esc(profile.country) : "") + "</p></div>";
     view.innerHTML = hello +
       '<input id="q" class="search" type="search" placeholder="Chercher : ONU, master, France..." value="' + esc(state.q) + '" aria-label="Chercher une offre">' +
       '<div class="chips">' + chips + "</div>" +
@@ -360,7 +395,7 @@
   function finishIntro() {
     try { localStorage.setItem("bp_done", "1"); } catch (e) {}
     document.documentElement.classList.remove("intro");
-    state.tab = "offres"; state.shown = PAGE;
+    state.tab = "accueil"; state.shown = PAGE;
     render();
     window.scrollTo(0, 0);
   }
@@ -372,7 +407,8 @@
   }
 
   function render() {
-    if (state.tab === "offres") renderOffers();
+    if (state.tab === "accueil") renderHome();
+    else if (state.tab === "offres") renderOffers();
     else if (state.tab === "favoris") renderFavs();
     else if (state.tab === "reglages") renderSettings();
     else renderServices();
@@ -386,7 +422,7 @@
 
   /* ----- événements ----- */
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-inst],[data-act],[data-int],[data-tab],[data-type],[data-fav],[data-more]");
+    var t = e.target.closest("[data-inst],[data-act],[data-int],[data-mode],[data-go],[data-q],[data-tab],[data-type],[data-fav],[data-more]");
     if (!t) return;
     if (t.dataset.inst) { installAct(t.dataset.inst); return; }
     if (t.dataset.act) { introAct(t.dataset.act); return; }
@@ -398,8 +434,11 @@
       t.setAttribute("aria-pressed", String(k === -1));
       return;
     }
+    if (t.dataset.mode) { state.mode = t.dataset.mode; renderHome(); return; }
+    if (t.dataset.go) { state.tab = "offres"; state.type = t.dataset.go; state.q = ""; state.shown = PAGE; window.scrollTo(0, 0); }
+    if (t.dataset.q) { state.tab = "offres"; state.type = "tous"; state.q = t.dataset.q; state.shown = PAGE; window.scrollTo(0, 0); }
     if (t.dataset.more) { state.shown += PAGE; renderResults(); return; }
-    if (t.dataset.tab) { state.tab = t.dataset.tab; window.scrollTo(0, 0); }
+    if (t.dataset.tab) { if (t.dataset.tab === "offres" && state.tab !== "offres") state.q = ""; state.tab = t.dataset.tab; window.scrollTo(0, 0); }
     if (t.dataset.type) { state.type = t.dataset.type; state.shown = PAGE; }
     if (t.dataset.fav) {
       var i = favs.indexOf(t.dataset.fav);
@@ -492,8 +531,31 @@
       ".hero h2{margin:16px 0 10px;font-size:clamp(1.9rem,8.5vw,2.6rem);line-height:1.08;font-weight:700;letter-spacing:-.02em}" +
       ".hero h2 em{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;letter-spacing:0}" +
       ".hero p{margin:0 0 20px;color:var(--muted);font-size:.95rem;max-width:30em}" +
-      ".hero-actions{display:flex;gap:10px;flex-wrap:wrap}.hero-actions .btn{flex:none;padding:12px 20px;text-decoration:none}";
+      ".hero-actions{display:flex;gap:10px;flex-wrap:wrap}.hero-actions .btn{flex:none;padding:12px 20px;text-decoration:none}" +
+      ".tabs button{font-size:.78rem}" +
+      ".seg{display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--card2)}" +
+      ".seg button{border:0;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:.85rem;padding:8px 20px;border-radius:999px;cursor:pointer}" +
+      ".seg button.on{background:var(--btn);color:var(--btn-fg)}" +
+      ".hero.home{padding:22px 18px 20px}.hero.home h2{margin-top:26px;font-size:clamp(2rem,9.5vw,2.8rem)}" +
+      ".cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border:0;border-radius:999px;" +
+      "background:var(--btn);color:var(--btn-fg);font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;box-shadow:0 8px 28px rgba(255,255,255,.14)}" +
+      ":root[data-theme=light] .cta{box-shadow:0 8px 24px rgba(0,0,0,.18)}" +
+      ".srcs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.srcs::-webkit-scrollbar{display:none}" +
+      ".srcs span{flex:none;padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.82rem;white-space:nowrap}" +
+      ".stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}" +
+      ".stat{text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}" +
+      ".stat b{display:block;font-size:1.9rem;line-height:1.1;letter-spacing:-.02em}.stat small{color:var(--muted);font-size:.85rem}" +
+      ".soon{display:block;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}" +
+      ".soon .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.soon b{display:block;font-size:1rem;line-height:1.3}" +
+      ".soon small{display:block;margin-top:4px;color:var(--muted);font-size:.85rem}" +
+      ".help{margin-top:18px}.dash h2{margin:12px 0 2px;font-size:1.45rem}.dash p{margin:0 0 12px;color:var(--muted)}";
     document.head.appendChild(st);
+    var nav = document.querySelector(".tabs");
+    if (nav && !nav.querySelector('[data-tab="accueil"]')) {
+      var ab = document.createElement("button");
+      ab.setAttribute("data-tab", "accueil"); ab.textContent = "Accueil";
+      nav.insertBefore(ab, nav.firstChild);
+    }
     if (!isStandalone()) {
       var hb = document.createElement("button");
       hb.id = "instBtn"; hb.className = "btn";
