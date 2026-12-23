@@ -175,7 +175,7 @@
       .then(function (d) {
         if (!d || !Array.isArray(d.items)) return;
         var known = OFFERS.map(function (o) { return o.link; });
-        var HOSTS = ["www.burundijobs.bi", "www.opportunitiesforafricans.com", "www.cameroondesks.com"];
+        var HOSTS = ["www.burundijobs.bi", "www.opportunitiesforafricans.com", "www.cameroondesks.com", "remotive.com", "www.arbeitnow.com", "jobicy.com"];
         AUTO = d.items.filter(function (i) {
           if (!i || !i.title || !i.published || !i.link) return false;
           var host = "";
