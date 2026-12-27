@@ -2,6 +2,546 @@
  "updated": "2026-12-27 11:38 UTC",
  "items": [
   {
+   "title": "Senior Mechanical Engineer (f/m/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/black-semiconductor-gmbh/senior-mechanical-engineer-aachen-431934",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Black Semiconductor GmbH",
+   "country": "Aachen, Germany",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Treasury Specialist (w/m/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/black-semiconductor-gmbh/senior-treasury-specialist-aachen-494201",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Black Semiconductor GmbH",
+   "country": "Aachen, Germany",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "CAM-Ingenieur (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/isembard/cam-ingenieur-hamburg-238351",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Isembard",
+   "country": "Hamburg",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Fertigungsingenieur (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/isembard/fertigungsingenieur-hamburg-242121",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Isembard",
+   "country": "Hamburg",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Supply Chain Analyst (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/isembard/supply-chain-analyst-hamburg-34522",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Isembard",
+   "country": "Hamburg",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Operations Manager (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/isembard/operations-manager-hamburg-494720",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Isembard",
+   "country": "Hamburg",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "CNC-Zerspanungsmechaniker (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/isembard/cnc-zerspanungsmechaniker-hamburg-143242",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Isembard",
+   "country": "Hamburg",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "CAM Engineer (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/isembard/cam-engineer-hamburg-141931",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Isembard",
+   "country": "Hamburg",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Manufacturing Engineer (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/isembard/manufacturing-engineer-hamburg-121110",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Isembard",
+   "country": "Hamburg",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Supply Chain Analyst (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/isembard/supply-chain-analyst-hamburg-158879",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Isembard",
+   "country": "Hamburg",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Operations Manager (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/isembard/operations-manager-hamburg-33153",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Isembard",
+   "country": "Hamburg",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "CNC Machinist (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/isembard/cnc-machinist-hamburg-280023",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Isembard",
+   "country": "Hamburg",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "CMM-Programmierer (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/isembard/cmm-programmierer-hamburg-313222",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Isembard",
+   "country": "Hamburg",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "CMM Programmer (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/isembard/cmm-programmer-hamburg-174400",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Isembard",
+   "country": "Hamburg",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Kaufmännischer Sachbearbeiter (m/w/d) – Rechnungswesen & Mahnwesen | Voll- oder Teilzeit",
+   "link": "https://www.arbeitnow.com/jobs/companies/p3-security-gmbh/kaufmannischer-sachbearbeiter-rechnungswesen-mahnwesen-voll-oder-teilzeit-munich-404482",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "P3 Security GmbH",
+   "country": "Munich",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Product Manager",
+   "link": "https://www.arbeitnow.com/jobs/companies/auto-gestalt/product-manager-berlin-351333",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Auto Gestalt",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "(2027 PhD/ABD graduates) Senior Associate (Antitrust & Competition Economics) - European Union",
+   "link": "https://www.arbeitnow.com/jobs/companies/charlesriverassociates/2027-phd-abd-graduates-senior-associate-antitrust-competition-economics-european-union-dusseldorf-munich-396681",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "charlesriverassociates",
+   "country": "Dusseldorf; Munich",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Tech Lead",
+   "link": "https://www.arbeitnow.com/jobs/companies/secfix/tech-lead-munich-116447",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Secfix",
+   "country": "Remote - Munich",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Head of Product Engineering",
+   "link": "https://www.arbeitnow.com/jobs/companies/secfix/head-of-product-engineering-munich-58472",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Secfix",
+   "country": "Remote - Munich",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Engineering Manager, Release Engineering",
+   "link": "https://www.arbeitnow.com/jobs/companies/superhuman/engineering-manager-release-engineering-berlin-9392",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Superhuman",
+   "country": "Hub - Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Produktentwickler (m/w/d) Frische",
+   "link": "https://www.arbeitnow.com/jobs/companies/plukon-food-group-germany/produktentwickler-frische-visbek-240675",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Plukon Food Group Germany",
+   "country": "Visbek, Niedersachsen, Deutschland",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Control Systems Engineer – Vehicle Dynamics & Abstraction (m/f/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/quantum-systems-gmbh/senior-control-systems-engineer-vehicle-dynamics-abstraction-gilching-236324",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Quantum-Systems GmbH",
+   "country": "Gilching, Bayern, Germany",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Payload Integration Engineer - UGV Platforms (m/f/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/quantum-systems-gmbh/senior-payload-integration-engineer-ugv-platforms-munchen-472025",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Quantum-Systems GmbH",
+   "country": "München, Bayern, Germany",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Product Manager Mission Payload Land (m/f/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/quantum-systems-gmbh/product-manager-mission-payload-land-gilching-493076",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Quantum-Systems GmbH",
+   "country": "Gilching, Bayern, Germany",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Product Manager Autonomous Trucking (m/f/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/quantum-systems-gmbh/product-manager-autonomous-trucking-gilching-10034",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Quantum-Systems GmbH",
+   "country": "Gilching, Bayern, Germany",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Investor Reporting Fund Industry",
+   "link": "https://www.arbeitnow.com/jobs/companies/conipartner-ag/senior-investor-reporting-fund-industry-munich-251935",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "coni+partner AG",
+   "country": "Munich",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Werkstudent: Strategie, Ausschreibungen & Projektorganisation (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/vitaforst-international-management-of-forest-landscape-ek/werkstudent-strategie-ausschreibungen-projektorganisation-zulpich-448939",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "VitaForst International Management of Forest & Landscape e.K.",
+   "country": "Zülpich, Nordrhein-Westfalen, Deutschlan",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Group Accountant (m/f/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/sgb-smit-group/senior-group-accountant-regensburg-435505",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "SGB-SMIT Group",
+   "country": "Regensburg, Bayern, Germany",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Data Scientist",
+   "link": "https://www.arbeitnow.com/jobs/companies/lever-implementation-training-environment/data-scientist-berlin-germany-493436",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Lever Implementation Training Environment",
+   "country": "Berlin, Germany",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Embedded Software Engineer",
+   "link": "https://www.arbeitnow.com/jobs/companies/hypersonica/senior-embedded-software-engineer-munich-136610",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Hypersonica",
+   "country": "Munich",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Technical Account Manager (EMEA)",
+   "link": "https://jobicy.com/jobs/172125-senior-technical-account-manager-emea-2",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "ClickUp",
+   "country": "Ireland, UK",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Strategic Account Executive Netherlands",
+   "link": "https://jobicy.com/jobs/172124-strategic-account-executive-netherlands-3",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "GitLab",
+   "country": "Netherlands",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Senior Solutions Architect (Singapore)",
+   "link": "https://jobicy.com/jobs/172123-senior-solutions-architect-singapore-2",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "GitLab",
+   "country": "Singapore",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Senior Solutions Architect",
+   "link": "https://jobicy.com/jobs/172122-senior-solutions-architect-6",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "GitLab",
+   "country": "South Korea",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Senior Professional Services Engineer, Japan",
+   "link": "https://jobicy.com/jobs/172121-senior-professional-services-engineer-japan-2",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "GitLab",
+   "country": "Japan",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Major Account Executive, UK Public Sector",
+   "link": "https://jobicy.com/jobs/172120-major-account-executive-uk-public-sector-2",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "GitLab",
+   "country": "UK",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Major Account Executive",
+   "link": "https://jobicy.com/jobs/172119-major-account-executive-2",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "GitLab",
+   "country": "Germany",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Lead Customer Advocacy Manager, APJ",
+   "link": "https://jobicy.com/jobs/172118-lead-customer-advocacy-manager-apj-2",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "GitLab",
+   "country": "Australia, Singapore",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Strategic Account Executive (DACH)",
+   "link": "https://jobicy.com/jobs/172117-strategic-account-executive-dach-3",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Datadog",
+   "country": "Austria, Germany, Poland",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Field CTO",
+   "link": "https://jobicy.com/jobs/172116-field-cto-3",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "GitLab",
+   "country": "Australia, Singapore",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Head of Finance",
+   "link": "https://jobicy.com/jobs/172115-head-of-finance-2",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "BJAK",
+   "country": "Hong Kong",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Incident Escalations Manager",
+   "link": "https://jobicy.com/jobs/172114-incident-escalations-manager-2",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Ping Identity",
+   "country": "UK",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Senior Technical Program Manager",
+   "link": "https://jobicy.com/jobs/172113-senior-technical-program-manager-3",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Armada",
+   "country": "Norway",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Business Unit Head, Vietnam",
+   "link": "https://jobicy.com/jobs/172112-business-unit-head-vietnam",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "BJAK",
+   "country": "Vietnam",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Director, Sales Engineering (Southern Europe)",
+   "link": "https://jobicy.com/jobs/172111-director-sales-engineering-southern-europe-2",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Ping Identity",
+   "country": "France",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Community Field Strategist- UK",
+   "link": "https://jobicy.com/jobs/172110-community-field-strategist-uk-3",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Huntress",
+   "country": "UK",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Security Engineer, Offensive Security",
+   "link": "https://jobicy.com/jobs/172109-security-engineer-offensive-security-3",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Dropbox",
+   "country": "Mexico",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Account Manager (Remote - Mexico)",
+   "link": "https://jobicy.com/jobs/172108-account-manager-remote-mexico-2",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Housecall Pro",
+   "country": "Mexico",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Community Field Strategist - Ireland",
+   "link": "https://jobicy.com/jobs/172107-community-field-strategist-ireland-3",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Huntress",
+   "country": "Europe",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Accounting Manager",
+   "link": "https://jobicy.com/jobs/172106-accounting-manager-3",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Customer.io",
+   "country": "LATAM, Canada, USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Account Executive, Enterprise - West",
+   "link": "https://jobicy.com/jobs/172105-account-executive-enterprise-west-2",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Motive",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Senior Sales Strategy and Operations Manager",
+   "link": "https://jobicy.com/jobs/172104-senior-sales-strategy-and-operations-manager",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Armada",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Director, Monitoring, Evaluation, Accountability, and Learning - 2025948",
+   "link": "https://jobicy.com/jobs/172103-director-monitoring-evaluation-accountability-and-learning-2025948",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "World Relief",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "AI-Native ERP Consultant",
+   "link": "https://jobicy.com/jobs/172102-ai-native-erp-consultant",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Pine Services Group",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Database Developer",
+   "link": "https://jobicy.com/jobs/172101-database-developer",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Oddball",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Account Executive, Enterprise - Mountain",
+   "link": "https://jobicy.com/jobs/172100-account-executive-enterprise-mountain-2",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Motive",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Senior Sales Coordinator, AI Factory",
+   "link": "https://jobicy.com/jobs/172099-senior-sales-coordinator-ai-factory",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Armada",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Advancement Data and Reporting Analyst - 2025960",
+   "link": "https://jobicy.com/jobs/172098-advancement-data-and-reporting-analyst-2025960",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "World Relief",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Acumatica Solutions Developer Lead",
+   "link": "https://jobicy.com/jobs/172097-acumatica-solutions-developer-lead",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Pine Services Group",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Capture Manager",
+   "link": "https://jobicy.com/jobs/172096-capture-manager-3",
+   "published": "2026-12-27",
+   "type": "emploi",
+   "org": "Oddball",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
    "title": "The British Council Study UK GREAT Scholarships 2027/2028 for postgraduate study in the United Kingdom (£10,000 towards their tuition fee)",
    "org": "",
    "link": "https://www.opportunitiesforafricans.com/the-british-council-study-uk-great-scholarships-2027-2028/",
@@ -260,6 +800,105 @@
    "country": "Cameroun",
    "deadline": "2027-01-03",
    "source": "cameroondesks.com"
+  },
+  {
+   "title": "Senior React Full-stack Developer",
+   "link": "https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091138",
+   "published": "2026-12-18",
+   "type": "emploi",
+   "org": "Lemon.io",
+   "country": "USA, Canada, South Africa, Morocco, Euro",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Relentlessly Curious Payments Operations Specialist",
+   "link": "https://remotive.com/remote-jobs/finance/relentlessly-curious-payments-operations-specialist-2091220",
+   "published": "2026-12-17",
+   "type": "emploi",
+   "org": "YNAB",
+   "country": "USA",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Tech Lead Full-Stack Rails Engineer",
+   "link": "https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746",
+   "published": "2026-12-14",
+   "type": "emploi",
+   "org": "Mitre Media",
+   "country": "USA, Canada, USA timezones",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Remote Office Assistant",
+   "link": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495",
+   "published": "2026-12-11",
+   "type": "emploi",
+   "org": "Coalition Technologies",
+   "country": "Worldwide",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Customer Service Representative",
+   "link": "https://remotive.com/remote-jobs/customer-service/customer-service-representative-2091171",
+   "published": "2026-12-11",
+   "type": "emploi",
+   "org": "ShyftOff",
+   "country": "USA",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Inside Sales Contractor",
+   "link": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540",
+   "published": "2026-12-08",
+   "type": "emploi",
+   "org": "Credit Wellness, LLC",
+   "country": "Worldwide",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Tier III Service Desk Engineer",
+   "link": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
+   "published": "2026-12-07",
+   "type": "emploi",
+   "org": "Unio Digital",
+   "country": "Worldwide",
+   "source": "remotive.com"
+  },
+  {
+   "title": "US Remote Patient Care Advocate (Customer Service)",
+   "link": "https://remotive.com/remote-jobs/customer-service/us-remote-patient-care-advocate-customer-service-2091168",
+   "published": "2026-12-05",
+   "type": "emploi",
+   "org": "VXI Global Solutions",
+   "country": "USA",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Freelance Writer",
+   "link": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979",
+   "published": "2026-12-04",
+   "type": "emploi",
+   "org": "IAPWE",
+   "country": "Worldwide",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Freelance Copywriter",
+   "link": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306",
+   "published": "2026-12-02",
+   "type": "emploi",
+   "org": "Coalition Technologies",
+   "country": "Worldwide",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Full-Stack Developer",
+   "link": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+   "published": "2026-11-29",
+   "type": "emploi",
+   "org": "Fluence International, Inc.",
+   "country": "Worldwide",
+   "source": "remotive.com"
   }
  ]
 }
