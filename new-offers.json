@@ -2,6 +2,546 @@
  "updated": "2026-12-31 22:30 UTC",
  "items": [
   {
+   "title": "KI-Entwickler & Automation Engineer (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/nxtgen-athlete-gmbh/ki-entwickler-automation-engineer-frankfurt-am-main-440681",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "NXTGEN Athlete GmbH",
+   "country": "Frankfurt am Main",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Talent Program Manager (m/f/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/isaraerospace/senior-talent-program-manager-parsdorf-bavaria-433058",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "isaraerospace",
+   "country": "Parsdorf, Bavaria",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Staff Software Engineer, Tools & Systems",
+   "link": "https://www.arbeitnow.com/jobs/companies/mozilla/staff-software-engineer-tools-systems-308436",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "mozilla",
+   "country": "À vérifier",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Software Engineer, Privacy",
+   "link": "https://www.arbeitnow.com/jobs/companies/mozilla/senior-software-engineer-privacy-386548",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "mozilla",
+   "country": "À vérifier",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Machine Learning Engineer, AI Platform",
+   "link": "https://www.arbeitnow.com/jobs/companies/smartlyio/senior-machine-learning-engineer-ai-platform-berlin-berlin-50419",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "smartlyio",
+   "country": "Berlin, Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Sales Engineer, Public Sector - Germany",
+   "link": "https://www.arbeitnow.com/jobs/companies/zscaler/senior-sales-engineer-public-sector-germany-328758",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "zscaler",
+   "country": "À vérifier",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Account Executive, Majors",
+   "link": "https://www.arbeitnow.com/jobs/companies/zscaler/account-executive-majors-242333",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "zscaler",
+   "country": "À vérifier",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "(Senior) Brand Media Manager (f/m/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/zeal-network/senior-brand-media-manager-hamburg-404331",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Zeal Network",
+   "country": "Hamburg",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Brand Media Manager (f/m/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/zeal-network/brand-media-manager-hamburg-155194",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Zeal Network",
+   "country": "Hamburg",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Strategic Partner Manager",
+   "link": "https://www.arbeitnow.com/jobs/companies/prior-labs/strategic-partner-manager-berlin-157252",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Prior Labs",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Founding Account Executive",
+   "link": "https://www.arbeitnow.com/jobs/companies/bowatt/founding-account-executive-munich-117250",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Bowatt",
+   "country": "Munich",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Junior Kreditanalyst*in (m/w/d)",
+   "link": "https://www.arbeitnow.com/jobs/companies/iwocacouk/junior-kreditanalystin-frankfurt-134993",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Iwoca.co.uk",
+   "country": "Frankfurt",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Account Executive SaaS (x/f/m) - München",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/senior-account-executive-saas-munchen-488842",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "München",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Account Executive - Deutschlandweit",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/account-executive-deutschlandweit-berlin-276025",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Technischer Kundenservice - Healthcare IT (x/f/m)",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/technischer-kundenservice-healthcare-it-berlin-400419",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Account Executive - Berlin (x/f/m)",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/senior-account-executive-berlin-262326",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Customer Success Consultant (x/f/m)",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/customer-success-consultant-berlin-64039",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Staff Site Reliability Engineer (x/f/m)",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/staff-site-reliability-engineer-berlin-404083",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Site Reliability Engineer (x/f/m)",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/senior-site-reliability-engineer-berlin-353492",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Implementation Engineer – Phone Assistant (x/f/m)",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/senior-implementation-engineer-phone-assistant-berlin-140458",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "B2B Sales Manager (x/f/m) im Außendienst / Bergisches Land",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/b2b-sales-manager-im-aussendienst-bergisches-land-wuppertal-408313",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Wuppertal",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "B2B Sales Manager (x/f/m) im Außendienst / Köln & Bonn",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/b2b-sales-manager-im-aussendienst-koln-bonn-238213",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Köln",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Account Executive (x/f/m) im Außendienst / Köln & Bonn",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/account-executive-im-aussendienst-koln-bonn-375745",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Köln",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Kundenservicemitarbeiter (x/f/m)",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/kundenservicemitarbeiter-berlin-266159",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Mitarbeiter im Kundenservice (x/f/m)",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/mitarbeiter-im-kundenservice-berlin-287302",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Account Executive (x/f/m) im Außendienst / Bergisches Land",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/account-executive-im-aussendienst-bergisches-land-wuppertal-261880",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Wuppertal",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Senior Customer Success Manager (x/f/m)",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/senior-customer-success-manager-berlin-151938",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Product Support Consultant (x/f/m)",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/product-support-consultant-berlin-15480",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Customer Success Manager (x/f/m)",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/customer-success-manager-berlin-324029",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Principal Machine Learning Engineer - Applied AI & LLMs (x/f/m)",
+   "link": "https://www.arbeitnow.com/jobs/companies/doctolib/principal-machine-learning-engineer-applied-ai-llms-berlin-254638",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Doctolib",
+   "country": "Berlin",
+   "source": "www.arbeitnow.com"
+  },
+  {
+   "title": "Product Manager",
+   "link": "https://jobicy.com/jobs/173957-product-manager-4",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Afresh",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Principal Conversation & Agentic Experience Architect",
+   "link": "https://jobicy.com/jobs/173956-principal-conversation-agentic-experience-architect",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Twin Health",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Physician Assistant",
+   "link": "https://jobicy.com/jobs/173954-physician-assistant",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Twin Health",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Director of Customer Success",
+   "link": "https://jobicy.com/jobs/173953-director-of-customer-success",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Afresh",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Nurse Practitioner- CA License",
+   "link": "https://jobicy.com/jobs/173952-nurse-practitioner-ca-license-3",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Twin Health",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Manager, Clinical Stewardship Operations (RN)",
+   "link": "https://jobicy.com/jobs/173950-manager-clinical-stewardship-operations-rn",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Twin Health",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Licensing & Credentialing Coordinator Temp",
+   "link": "https://jobicy.com/jobs/173947-licensing-credentialing-coordinator-temp",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Twin Health",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Controller",
+   "link": "https://jobicy.com/jobs/173946-controller",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Roboflow",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Home Health Quality Assurance RN | Remote",
+   "link": "https://jobicy.com/jobs/173945-home-health-quality-assurance-rn-remote-2",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Adaptive Home Health",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Health Coach",
+   "link": "https://jobicy.com/jobs/173943-health-coach",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Twin Health",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Provider Engagement",
+   "link": "https://jobicy.com/jobs/173942-provider-engagement",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Nomi Health",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Bilingual Physician - Virtual Health Assessment",
+   "link": "https://jobicy.com/jobs/173941-bilingual-physician-virtual-health-assessment",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Oscar",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "US Tax Reporting & Compliance Manager",
+   "link": "https://jobicy.com/jobs/173940-us-tax-reporting-compliance-manager",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Appfire",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Transfer Pricing Senior Manager - Global Tax Team",
+   "link": "https://jobicy.com/jobs/173937-transfer-pricing-senior-manager-global-tax-team",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Appfire",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Clinical Psychologist",
+   "link": "https://jobicy.com/jobs/173931-clinical-psychologist",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Valera Health",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Community Supports Coordinator-Fresno or San Bernadino County",
+   "link": "https://jobicy.com/jobs/173936-community-supports-coordinator-fresno-or-san-bernadino-county",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Mom&#8217;s Meals",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Senior Paid Media Specialist",
+   "link": "https://jobicy.com/jobs/173935-senior-paid-media-specialist",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Reunion Marketing",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Enterprise Account Executive, West",
+   "link": "https://jobicy.com/jobs/173934-enterprise-account-executive-west",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Okta",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Senior Solution Engineer (Presales)- Atlassian Ecosystem",
+   "link": "https://jobicy.com/jobs/173932-senior-solution-engineer-presales-atlassian-ecosystem-2",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Appfire",
+   "country": "Canada",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Community Supports Coordinator-Bay Area",
+   "link": "https://jobicy.com/jobs/173930-community-supports-coordinator-bay-area",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Mom&#8217;s Meals",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Regional Sales Director - Central Region",
+   "link": "https://jobicy.com/jobs/173929-regional-sales-director-central-region",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Reunion Marketing",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Enterprise Account Executive",
+   "link": "https://jobicy.com/jobs/173928-enterprise-account-executive-8",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Okta",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "VP of Creator Partnerships & Strategic Growth",
+   "link": "https://jobicy.com/jobs/173926-vp-of-creator-partnerships-strategic-growth",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Later",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "New England Bureau Chief",
+   "link": "https://jobicy.com/jobs/173925-new-england-bureau-chief",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "The New York Times",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Team Lead, Market Activation (BDR)",
+   "link": "https://jobicy.com/jobs/173922-team-lead-market-activation-bdr",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Later",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Editor, Local Newsletters",
+   "link": "https://jobicy.com/jobs/173913-editor-local-newsletters",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "The New York Times",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Senior Director, Media Measurement & Effectiveness",
+   "link": "https://jobicy.com/jobs/173908-senior-director-media-measurement-effectiveness",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Later",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Principal Product Manager, AI & Brand Experience",
+   "link": "https://jobicy.com/jobs/173906-principal-product-manager-ai-brand-experience",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Later",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Manager, Talent Partnerships",
+   "link": "https://jobicy.com/jobs/173904-manager-talent-partnerships-2",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "Later",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
+   "title": "Field Application Engineer",
+   "link": "https://jobicy.com/jobs/173899-field-application-engineer",
+   "published": "2026-12-31",
+   "type": "emploi",
+   "org": "FieldAI",
+   "country": "USA",
+   "source": "jobicy.com"
+  },
+  {
    "title": "AfricaTech Prize 2027 for African Startups to Pitch at VivaTech in Paris, France (€1,500 travel support plus accommodation during VivaTech 2027)",
    "org": "",
    "link": "https://www.opportunitiesforafricans.com/africatech-prize-2027-for-african-startups-to-pitch-at-vivatech/",
@@ -250,6 +790,87 @@
    "country": "Cameroun",
    "deadline": null,
    "source": "cameroondesks.com"
+  },
+  {
+   "title": "Relentlessly Curious Payments Operations Specialist",
+   "link": "https://remotive.com/remote-jobs/finance/relentlessly-curious-payments-operations-specialist-2091220",
+   "published": "2026-12-17",
+   "type": "emploi",
+   "org": "YNAB",
+   "country": "USA",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Tech Lead Full-Stack Rails Engineer",
+   "link": "https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746",
+   "published": "2026-12-14",
+   "type": "emploi",
+   "org": "Mitre Media",
+   "country": "USA, Canada, USA timezones",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Remote Office Assistant",
+   "link": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495",
+   "published": "2026-12-11",
+   "type": "emploi",
+   "org": "Coalition Technologies",
+   "country": "Worldwide",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Customer Service Representative",
+   "link": "https://remotive.com/remote-jobs/customer-service/customer-service-representative-2091171",
+   "published": "2026-12-11",
+   "type": "emploi",
+   "org": "ShyftOff",
+   "country": "USA",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Inside Sales Contractor",
+   "link": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540",
+   "published": "2026-12-08",
+   "type": "emploi",
+   "org": "Credit Wellness, LLC",
+   "country": "Worldwide",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Tier III Service Desk Engineer",
+   "link": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
+   "published": "2026-12-07",
+   "type": "emploi",
+   "org": "Unio Digital",
+   "country": "Worldwide",
+   "source": "remotive.com"
+  },
+  {
+   "title": "US Remote Patient Care Advocate (Customer Service)",
+   "link": "https://remotive.com/remote-jobs/customer-service/us-remote-patient-care-advocate-customer-service-2091168",
+   "published": "2026-12-05",
+   "type": "emploi",
+   "org": "VXI Global Solutions",
+   "country": "USA",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Freelance Writer",
+   "link": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979",
+   "published": "2026-12-04",
+   "type": "emploi",
+   "org": "IAPWE",
+   "country": "Worldwide",
+   "source": "remotive.com"
+  },
+  {
+   "title": "Freelance Copywriter",
+   "link": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306",
+   "published": "2026-12-02",
+   "type": "emploi",
+   "org": "Coalition Technologies",
+   "country": "Worldwide",
+   "source": "remotive.com"
   }
  ]
 }
